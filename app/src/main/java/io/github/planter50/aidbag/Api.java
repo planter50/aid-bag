@@ -62,7 +62,7 @@ final class Api {
         List<Index.Hit> hits = x.suggest(q, 6); if (hits.isEmpty()) { hits = x.close(q, 5); guess = !hits.isEmpty(); }
         for (Index.Hit h : hits) { names.add(card(x, h.article, h.name, null)); used.add(h.article); }
         String words = guess ? hits.get(0).name : q;
-        final List<Wiki.Found> found = Index.norm(words).isEmpty() ? Collections.<Wiki.Found>emptyList() : source.wiki().search(words, 80);
+        final List<Wiki.Found> found = Index.norm(words).isEmpty() ? Collections.<Wiki.Found>emptyList() : source.wiki().search(Index.core(words), 80);
         final int[] art = new int[found.size()]; final double[] s = new double[found.size()]; List<Integer> order = new ArrayList<>();
         for (int i = 0; i < art.length; i++) { art[i] = x.find(found.get(i).path); if (art[i] < 0) continue; order.add(i); s[i] = 60.0 / (1 + i * .12) + x.weight(art[i]) * .55 + x.cover(art[i], words) * .3; }
         Collections.sort(order, (a, b) -> Double.compare(s[b], s[a]));

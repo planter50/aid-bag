@@ -72,8 +72,8 @@ public final class MainActivity extends Activity {
     @SuppressWarnings("deprecation") @Override public void onBackPressed() { back(); }
     @Override public void onConfigurationChanged(Configuration c) { super.onConfigurationChanged(c); web.evaluateJavascript("window.dispatchEvent(new Event('themechange'))", null); }
 
-    /** The page closes its own sheets first. */
-    private void back() { web.evaluateJavascript("window.goBack?window.goBack():false", r -> { if ("true".equals(r)) return; if (web.canGoBack()) web.goBack(); else moveTaskToBack(true); }); }
+    /** The page closes its own sheets first, and then goes back by itself. WebView's own history can skip screens. */
+    private void back() { web.evaluateJavascript("window.goBack?window.goBack():false", r -> { if (!"true".equals(r)) moveTaskToBack(true); }); }
 
     /** Text selected in another app, or shared to this one, becomes a search. */
     private static String start(Intent i) {

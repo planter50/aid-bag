@@ -33,7 +33,7 @@ const bar = (title, ...more) => h('div.bar', null, h('button.round', { 'aria-lab
 
 const layers = [];
 function closeTop() { const l = layers.pop(); if (!l) return false; l(); return true; }
-window.goBack = () => closeTop();
+window.goBack = () => { if (closeTop()) return true; if (depth > 0) { history.back(); return true; } if (location.hash && location.hash !== '#/') { location.replace('#/'); return true; } return false; };
 function sheet(title, body, cls) {
   while (closeTop()); const was = document.activeElement; const off = () => { over.replaceChildren(); if (was && was.focus) was.focus({ preventScroll: true }); };
   const x = h('button.round', { 'aria-label': 'Close', onclick: () => closeTop() }, icon('x'));
@@ -99,7 +99,7 @@ async function article(path, sec) {
   const info = await get('about', { path }); if (me !== turn) return;
   if (info.missing) { $('.art').replaceChildren(h('div.in', null, none(`"${info.title}" is not in Aid Bag`, 'It is not one of the medical articles.'), h('button.btn', { onclick: () => go('#/search?q=' + encodeURIComponent(info.title) + '&all=1') }, 'Search for it'))); $('.tools').remove(); return; }
   f.path = info.path; f.title = info.title; f.about = info.about || ''; ttl.textContent = info.title; paint();
-  const at = here; frame.addEventListener('load', () => { if (me !== turn) return; const d = f.doc = frame.contentDocument, w = f.win = frame.contentWindow; if (!d || !d.body) return; dress(f);
+  const at = here; frame.addEventListener('load', () => { if (me !== turn) return; const d = f.doc = frame.contentDocument, w = f.win = frame.contentWindow; if (!d || !d.body) return; dress(f); fit(f);
     S.seen = [{ path: f.path, title: f.title, about: f.about }, ...S.seen.filter(x => x.path !== f.path)].slice(0, 200); keep();
     const y = coming ? spots[at] : sec === '~' ? (S.pos[f.path] || 0) * d.documentElement.scrollHeight : 0; if (sec && sec !== '~' && !coming) jump(sec); else if (y) w.scrollTo(0, y);
     frame.classList.add('on'); let tick = 0; w.addEventListener('scroll', () => { if (tick) return; tick = requestAnimationFrame(() => { tick = 0; if (me !== turn) return; const e = d.documentElement, m = e.scrollHeight - e.clientHeight; prog.style.width = m > 0 ? w.scrollY / m * 100 + '%' : 0; spots[at] = w.scrollY; f.y = w.scrollY / e.scrollHeight; }); }, { passive: true });
@@ -116,6 +116,8 @@ function dress(f) {
   $$('table', d).forEach(t => { if (t.closest('.aid-wide, .navbox, .infobox') || t.matches('.infobox, .navbox, .sidebar, .ambox, .mbox-small, [role=presentation]')) return; const b = d.createElement('div'); b.className = 'aid-wide'; t.replaceWith(b); b.append(t); });
   $$('.navbox, .sidebar, .navbox-styles + .navbox', d).forEach(t => { if (t.closest('details')) return; const x = d.createElement('details'), s = d.createElement('summary'); const name = $('.navbox-title [id], .sidebar-title, .sidebar-title-with-pretitle, .navbox-title', t); s.textContent = (name ? name.textContent.replace(/\s+/g, ' ').replace(/^ ?v ?t ?e ?/i, '').trim() : '') || 'Related articles'; x.className = 'aid-more'; t.replaceWith(x); x.append(s, t); });
 }
+/** Anything that is still wider than the screen gets its own sideways scroll. */
+function fit(f) { const d = f.doc, m = d.documentElement.clientWidth; if (d.documentElement.scrollWidth <= m + 1) return; $$('.mw-parser-output > *, .mw-parser-output > section > *, .mw-parser-output section section > *', d).forEach(x => { if (x.tagName !== 'SECTION' && (x.scrollWidth > x.clientWidth + 1 || x.getBoundingClientRect().right > m + 1)) x.classList.add('aid-scroll'); }); }
 const heads = d => $$('#mw-content-text h2, #mw-content-text h3', d).filter(x => !x.closest('details, table') && x.textContent.trim());
 function jump(id) { const e = A.doc.getElementById(id) || A.doc.getElementsByName(id)[0]; if (!e) return; let p = e; while ((p = p.parentElement)) if (p.tagName === 'DETAILS') p.open = true; e.scrollIntoView(); }
 function toggleSave(f, b) { if (!f.title) return; if (isSaved(f.path)) S.saved = S.saved.filter(x => x.path !== f.path); else S.saved.unshift({ path: f.path, title: f.title, about: f.about }); keep(); P.tick(); f.paint(); }

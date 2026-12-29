@@ -41,10 +41,11 @@ def read(archive):
         mask = 0; best = 0
         for n, tp in enumerate(TOPICS):
             hit = [IMP.get(a[k]['importance'], 0) for k in tp['from'] if k in a]
-            if hit: mask |= 1 << n
+            if hit: mask |= (max(hit) + 1) << 3 * n # 1 for 'in this topic', up to 5 for 'top importance'
         for k, v in a.items():
             if k.startswith(('Medicine', 'Pharmacology', 'Anatomy', 'First aid')): best = max(best, IMP.get(v['importance'], 0))
-        score = min(120, best * 22 + int(4 * math.log2(max(1, it.size / 20000))))
+        if 'Disambiguation' in a: best = 0; mask = 0
+        score = 0 if 'Disambiguation' in a else min(120, best * 22 + int(4 * math.log2(max(1, it.size / 20000))))
         seen[it.path] = len(arts); arts.append((it.path, e.title, lead(t), max(0, score), mask))
     for i in range(archive.all_entry_count):
         e = archive.get_entry_by_id(i)
@@ -52,6 +53,9 @@ def read(archive):
         x = e; n = 0
         while x.is_redirect and n < 6: x = x.get_redirect_entry(); n += 1
         if x.path in seen: names.append((e.title.replace('_', ' '), seen[x.path]))
+    for name, path in json.load(open('tools/more_names.json')).items():
+        if path in seen: names.append((name, seen[path]))
+        else: print('no article for the extra name', name, path)
     return arts, names, keys
 
 def write(arts, aliases, out):
@@ -66,14 +70,14 @@ def write(arts, aliases, out):
     with open(out, 'wb') as f:
         f.write(struct.pack('>4i', 0x41424147, len(arts), len(rows), len(TOPICS)))
         f.write(blob([a[0] for a in arts])); f.write(blob([a[2] for a in arts]))
-        f.write(bytes(a[3] for a in arts)); f.write(struct.pack(f'>{len(arts)}i', *[a[4] for a in arts]))
+        f.write(bytes(a[3] for a in arts)); f.write(struct.pack(f'>{len(arts)}q', *[a[4] for a in arts]))
         f.write(blob([norm(t) for t, _ in rows])); f.write(blob([t for t, _ in rows])); f.write(struct.pack(f'>{len(rows)}i', *[i for _, i in rows]))
     return len(rows)
 
 if __name__ == '__main__':
     archive = Archive(sys.argv[1]); arts, names, keys = read(archive); n = write(arts, names, sys.argv[2])
     print(len(arts), 'articles,', n, 'searchable names,', sum(1 for a in arts if not a[2]), 'without a summary')
-    for i, t in enumerate(TOPICS): print(f"{sum(1 for a in arts if a[4] >> i & 1):6} {t['name']}")
+    for i, t in enumerate(TOPICS): print(f"{sum(1 for a in arts if a[4] >> 3 * i & 7):6} {t['name']}")
     print('assessment keys', keys.most_common(90))
     paths = {a[0] for a in arts}
     missing = [p for g in json.load(open('app/src/main/assets/app/topics.json'))['firstaid'] for p in g['items'] if p[0] not in paths]

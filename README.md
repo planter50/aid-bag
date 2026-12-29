@@ -6,7 +6,7 @@ An offline medical encyclopedia for Android. It holds about 70,000 medical artic
 
 - **Fully offline.** The app has no internet permission, so it cannot load or send anything.
 - **Search** as you type by name, common name, drug brand or misspelling, and search the full text of every article.
-- **First aid** shortcuts, and 16 topics with the most important articles first.
+- **First aid** shortcuts, and 18 topics with the most important articles first.
 - Saved articles, history, contents, find in article, text size, dark colors, zoomable pictures.
 - Select text in another app and choose "Look up in Aid Bag".
 

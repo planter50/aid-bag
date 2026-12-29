@@ -29,7 +29,7 @@ final class Index {
 
     final int articles, names;
     private final Blob paths, about, norm, shown;
-    private final byte[] weight; private final int[] topics, target;
+    private final byte[] weight; private final long[] topics; private final int[] target;
     private final Map<String, Integer> byPath = new HashMap<>();
     private static final List<String> SMALL = Arrays.asList("a", "an", "and", "the", "of", "in", "on", "to", "for", "with", "from", "by", "at", "is", "are", "my", "how", "what", "when", "do", "does", "i", "you", "treat", "treating", "treatment", "about", "after", "or");
 
@@ -38,7 +38,7 @@ final class Index {
         if (in.readInt() != 0x41424147) throw new IOException("Not an index");
         articles = in.readInt(); names = in.readInt(); in.readInt();
         paths = new Blob(in, articles); about = new Blob(in, articles);
-        weight = new byte[articles]; in.readFully(weight); topics = ints(in, articles);
+        weight = new byte[articles]; in.readFully(weight); byte[] raw8 = new byte[articles * 8]; in.readFully(raw8); topics = new long[articles]; java.nio.ByteBuffer.wrap(raw8).asLongBuffer().get(topics);
         norm = new Blob(in, names); shown = new Blob(in, names); target = ints(in, names);
         for (int i = 0; i < articles; i++) byPath.put(paths.get(i), i);
     }
@@ -137,9 +137,13 @@ final class Index {
         return 100 * ok / w.length;
     }
 
+    private int rank(int a, int t) { return (int) (topics[a] >> 3 * t & 7); }
+    /** A question without its small words: 'how to treat a snake bite' becomes 'snake bite'. */
+    static String core(String q) { StringBuilder o = new StringBuilder(); for (String w : norm(q).split(" ")) if (!SMALL.contains(w)) o.append(o.length() > 0 ? " " : "").append(w); return o.length() == 0 ? q : o.toString(); }
+
     List<Integer> topic(int t) {
-        List<Integer> r = new ArrayList<>(); for (int a = 0; a < articles; a++) if ((topics[a] >> t & 1) == 1) r.add(a);
-        Collections.sort(r, (x, y) -> weight[y] != weight[x] ? weight[y] - weight[x] : shown.get(x).compareToIgnoreCase(shown.get(y))); return r;
+        List<Integer> r = new ArrayList<>(); for (int a = 0; a < articles; a++) if (rank(a, t) > 0) r.add(a);
+        Collections.sort(r, (x, y) -> rank(x, t) != rank(y, t) ? rank(y, t) - rank(x, t) : weight[y] != weight[x] ? weight[y] - weight[x] : shown.get(x).compareToIgnoreCase(shown.get(y))); return r;
     }
     /** Something worth reading: one of the more important articles. */
     int random(java.util.Random r) { int a = 0; for (int i = 0; i < 400; i++) { a = r.nextInt(articles); if (weight[a] >= 58) break; } return a; }

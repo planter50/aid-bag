@@ -12,6 +12,8 @@
   {"id": "kidney", "name": "Kidneys and urine", "from": ["Medicine/Nephrology task force", "Medicine/Urology task force"]},
   {"id": "eyes", "name": "Eyes", "from": ["Medicine/Ophthalmology task force"]},
   {"id": "women", "name": "Pregnancy and birth", "from": ["Medicine/Reproductive medicine task force", "Women's Health", "Women's health"]},
+  {"id": "teeth", "name": "Teeth and mouth", "from": ["Dentistry"]},
+  {"id": "genes", "name": "Genetics", "from": ["Medicine/Medical genetics task force"]},
   {"id": "mind", "name": "Mental health", "from": ["Medicine/Psychiatry task force", "Psychology", "Autism"]},
   {"id": "body", "name": "Anatomy", "from": ["Anatomy"]},
   {"id": "works", "name": "How the body works", "from": ["Physiology"]}
