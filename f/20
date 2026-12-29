@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html class="client-nojs vector-feature-language-in-header-enabled vector-feature-language-in-main-menu-disabled vector-feature-language-in-main-page-header-disabled vector-feature-page-tools-pinned-disabled vector-feature-toc-pinned-clientpref-0 vector-toc-not-available vector-feature-main-menu-pinned-disabled vector-feature-limited-width-clientpref-1 vector-feature-limited-width-content-enabled vector-feature-custom-font-size-clientpref-1 vector-feature-appearance-pinned-clientpref-0 skin-theme-clientpref-os vector-sticky-header-enabled skin-thumbsize-clientpref-standard" lang="en" dir="ltr"><head>
+    <meta charset="UTF-8">
+    <title>Wikipedia:WikiProject Medicine/Open Textbook of Medicine2</title>
+    <script id="mwoffliner-jsConfigVars">
+  document.documentElement.classList.replace('client-nojs', 'client-js')
+  RLCONF = {"wgBreakFrames":false,"wgSeparatorTransformTable":["",""],"wgDigitTransformTable":["",""],"wgDefaultDateFormat":"dmy","wgMonthNames":["","January","February","March","April","May","June","July","August","September","October","November","December"],"wgCanonicalNamespace":"Project","wgCanonicalSpecialPageName":false,"wgNamespaceNumber":4,"wgPageName":"Wikipedia:WikiProject_Medicine/Open_Textbook_of_Medicine2","wgTitle":"WikiProject Medicine/Open Textbook of Medicine2","wgCurRevisionId":1195653911,"wgRevisionId":0,"wgArticleId":53954505,"wgIsArticle":true,"wgIsRedirect":false,"wgAction":"view","wgUserName":null,"wgUserGroups":["*"],"wgCategories":["Pages using div col with small parameter"],"wgPageViewLanguage":"en","wgPageContentLanguage":"en","wgPageContentModel":"wikitext","wgRelevantPageName":"Wikipedia:WikiProject_Medicine/Open_Textbook_of_Medicine2","wgRelevantArticleId":53954505,"wgIsProbablyEditable":false,"wgRelevantPageIsProbablyEditable":false,"wgRestrictionEdit":[],"wgRestrictionMove":[],"wgNoticeProject":"wikipedia","wgFlaggedRevsParams":{"tags":{"status":{"levels":1}},"namespaces":[0,4]},"wgConfirmEditCaptchaNeededForGenericEdit":false,"wgConfirmEditForceShowCaptcha":false,"wgMediaViewerOnClick":true,"wgMediaViewerEnabledByDefault":true,"wgMediaViewerMobileBeta":false,"wgPopupsFlags":0,"wgVisualEditor":{"pageLanguageCode":"en","pageLanguageDir":"ltr","pageVariantFallbacks":"en"},"wgMFDisplayWikibaseDescriptions":{"search":true,"watchlist":true,"tagline":false,"nearby":true},"wgWMESchemaEditAttemptStepOversample":false,"wgWMEPageLength":2000,"wgParsoidHtmlVersion":"2.8.0","parsermigration-parsoid":true,"wgPersonalDashboardMenuVisible":false,"wgDiscussionToolsPageThreads":[],"zimRelativeFilePath":"../"}
+  RLSTATE = {"user.options":"loading","site.styles":"ready","noscript":"ready","skins.vector.search.codex.styles":"ready","skins.vector.styles":"ready","skins.vector.icons":"ready","ext.wikimediamessages.styles":"ready","oojs-ui-core.styles":"ready","oojs-ui.styles.indicators":"ready","mediawiki.widgets.styles":"ready","oojs-ui-core.icons":"ready","mediawiki.skinning.content.parsoid":"ready","ext.discussionTools.init.styles":"ready"}
+  RLPAGEMODULES = ["jquery","mediawiki.base","mediawiki.page.ready"]
+  ;(RLQ = window.RLQ || []).push(function () {
+    mw.config.set(RLCONF)
+    mw.loader.state(RLSTATE)
+    mw.loader.load(RLPAGEMODULES)
+    ;(mw.loader.impl || mw.loader.implement)(function () {
+      return [
+        'user.options@12s5i',
+        function ($, jQuery, require, module) {
+          mw.user.tokens.set({ patrolToken: '+\\', watchToken: '+\\', csrfToken: '+\\' })
+        },
+      ]
+    })
+  })
+</script>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="../_res_/favicon.png">
+    <link rel="canonical" href="https://en.wikipedia.org/wiki/Wikipedia%3AWikiProject_Medicine%2FOpen_Textbook_of_Medicine2"> <link href="../_mw_/ext.discussionTools.init.styles.css" rel="stylesheet" type="text/css">
+    <link href="../_mw_/ext.wikimediamessages.styles.css" rel="stylesheet" type="text/css">
+    <link href="../_mw_/mediawiki.skinning.content.parsoid.css" rel="stylesheet" type="text/css">
+    <link href="../_mw_/mediawiki.widgets.styles.css" rel="stylesheet" type="text/css">
+    <link href="../_mw_/oojs-ui-core.icons.css" rel="stylesheet" type="text/css">
+    <link href="../_mw_/oojs-ui-core.styles.css" rel="stylesheet" type="text/css">
+    <link href="../_mw_/oojs-ui.styles.indicators.css" rel="stylesheet" type="text/css">
+    <link href="../_mw_/skins.vector.icons.css" rel="stylesheet" type="text/css">
+    <link href="../_mw_/skins.vector.search.codex.styles.css" rel="stylesheet" type="text/css">
+    <link href="../_mw_/skins.vector.styles.css" rel="stylesheet" type="text/css"> <script async="" src="../_mw_/startup.js"></script>
+    <meta name="ResourceLoaderDynamicStyles" content="">
+    
+    <link rel="stylesheet" type="text/css" href="../_mw_/site.styles.css">
+    <noscript><link href="../_mw_/noscript.css" rel="stylesheet" type="text/css"/></noscript>
+    <link rel="stylesheet" type="text/css" href="../_res_/footer.css">
+    <link rel="stylesheet" type="text/css" href="../_res_/vector-2022.css">
+      
+    <script src="../_res_/script.js"></script>
+  </head>
+  <body class="skin--responsive skin-vector skin-vector-search-vue mediawiki ltr sitedir-ltr mw-hide-empty-elt ns-4 ns-subject page-Wikipedia_WikiProject_Medicine_Open_Textbook_of_Medicine2 rootpage-Wikipedia_WikiProject_Medicine skin-vector-2022 action-view">
+    <div class="mw-page-container">
+      <div class="mw-page-container-inner">
+        <div class="mw-content-container">
+          <main id="content" class="mw-body">
+            <header class="mw-body-header vector-page-titlebar">
+              <h1 id="firstHeading" class="firstHeading mw-first-heading" style="display: none;"><span lang="en" dir="ltr"><span class="mw-page-title-namespace">Wikipedia</span><span class="mw-page-title-separator">:</span><span class="mw-page-title-main">WikiProject Medicine/Open Textbook of Medicine2</span></span></h1>
+            </header>
+            <a id="top"></a>
+            <div id="bodyContent" class="vector-body ve-init-mw-desktopArticleTarget-targetContainer" aria-labelledby="firstHeading" data-mw-ve-target-container="">
+              <div id="contentSub">
+                <div id="mw-content-subtitle"></div>
+              </div>
+              <div id="mw-content-text" class="mw-body-content mw-content-ltr" lang="en" dir="ltr"><div class="mw-content-ltr mw-parser-output" lang="en" dir="ltr" data-mw-parsoid-version="0.24.0.0-alpha23" data-mw-html-version="2.8.0"><section data-mw-section-id="0" id="mwAQ"><div class="center" id="mwAg"><figure class="mw-halign-center" typeof="mw:File/Frameless" id="mwAw"><span><img src="../_assets_/d1f33b1cb42dc60ec0e42c6954875701/MedLogoNoWiFi.png" decoding="async" loading="lazy" data-file-width="806" data-file-height="835" data-file-type="bitmap" height="249" width="240" class="mw-file-element" id="mwBQ"></span><figcaption id="mwBg"></figcaption></figure></div>
+<div class="center" id="mwBw"><span style="font-size:65px;" typeof="mw:Transclusion" id="mwCA">Wiki<span typeof="mw:Entity">&nbsp;</span>Med</span><br id="mwCQ"><span style="font-size:25px;" typeof="mw:Transclusion" id="mwCg">Offline<span typeof="mw:Entity">&nbsp;</span>Medical<span typeof="mw:Entity">&nbsp;</span>Wikipedia</span></div>
+<span class="mw-empty-elt" typeof="mw:Transclusion" id="mwCw"><style data-mw-deduplicate="TemplateStyles:r1184024115" typeof="mw:Extension/templatestyles">
+/* start https://en.wikipedia.org/ */
+
+.mw-parser-output .div-col{margin-top:0.3em;column-width:30em}.mw-parser-output .div-col-small{font-size:90%}.mw-parser-output .div-col-rules{column-rule:1px solid #aaa}.mw-parser-output .div-col dl,.mw-parser-output .div-col ol,.mw-parser-output .div-col ul{margin-top:0}.mw-parser-output .div-col li,.mw-parser-output .div-col dd{page-break-inside:avoid;break-inside:avoid-column}
+/* end   https://en.wikipedia.org/ */
+</style></span><div class="div-col div-col-small div-col-rules " style="column-width: 15em;column-gap: 2em;" id="mwDA">
+<ul><li><a rel="mw:WikiLink" href="../Wikipedia%3ABooks/Cancer_care" title="Wikipedia:Books/Cancer care"><span style="font-size:20px;color:#0645AD;" typeof="mw:Transclusion">Cancer care</span></a></li></ul>
+
+<ul><li><a rel="mw:WikiLink" href="../Wikipedia%3ABooks/Children's_health" title="Wikipedia:Books/Children's health"><span style="font-size:20px;color:#0645AD;" typeof="mw:Transclusion">Children's health</span></a></li></ul>
+
+<ul><li><a rel="mw:WikiLink" href="../Wikipedia%3ABooks/Ears_nose_throat" title="Wikipedia:Books/Ears nose throat"><span style="font-size:20px;color:#0645AD;" typeof="mw:Transclusion">Ears nose and throat</span></a></li></ul>
+
+<ul><li><a rel="mw:WikiLink" href="../Wikipedia%3ABooks/Endocrine_disease" title="Wikipedia:Books/Endocrine disease"><span style="font-size:20px;color:#0645AD;" typeof="mw:Transclusion">Endocrine disease</span></a></li></ul>
+
+<ul><li><a rel="mw:WikiLink" href="../Wikipedia%3ABooks/Eye_diseases" title="Wikipedia:Books/Eye diseases"><span style="font-size:20px;color:#0645AD;" typeof="mw:Transclusion">Eye diseases</span></a></li></ul>
+
+<ul><li><a rel="mw:WikiLink" href="../Wikipedia%3ABooks/General_surgery" title="Wikipedia:Books/General surgery"><span style="font-size:20px;color:#0645AD;" typeof="mw:Transclusion">General surgery</span></a></li></ul>
+
+<ul><li><a rel="mw:WikiLink" href="../Wikipedia%3ABooks/Heart_disease" title="Wikipedia:Books/Heart disease" class="mw-redirect"><span style="font-size:20px;color:#0645AD;" typeof="mw:Transclusion">Heart disease</span></a></li></ul>
+
+<ul><li><a rel="mw:WikiLink" href="../Wikipedia%3ABooks/Infectious_disease" title="Wikipedia:Books/Infectious disease"><span style="font-size:20px;color:#0645AD;" typeof="mw:Transclusion">Infectious disease</span></a></li></ul>
+
+<ul><li><a rel="mw:WikiLink" href="../Wikipedia%3ABooks/Medications" title="Wikipedia:Books/Medications"><span style="font-size:20px;color:#0645AD;" typeof="mw:Transclusion">Medication</span></a></li></ul>
+
+<ul><li><a rel="mw:WikiLink" href="../Wikipedia%3ABooks/Men's_health" title="Wikipedia:Books/Men's health"><span style="font-size:20px;color:#0645AD;" typeof="mw:Transclusion">Men's health</span></a></li></ul>
+
+<ul><li><a rel="mw:WikiLink" href="../Wikipedia%3ABooks/Neurology" title="Wikipedia:Books/Neurology"><span style="font-size:20px;color:#0645AD;" typeof="mw:Transclusion">Neurology</span></a></li></ul>
+
+<ul><li><a rel="mw:WikiLink" href="../Wikipedia%3ABooks/Orthopedics" title="Wikipedia:Books/Orthopedics"><span style="font-size:20px;color:#0645AD;" typeof="mw:Transclusion">Orthopedics</span></a></li></ul>
+
+<ul><li><a rel="mw:WikiLink" href="../Wikipedia%3ABooks/Mental_health" title="Wikipedia:Books/Mental health"><span style="font-size:20px;color:#0645AD;" typeof="mw:Transclusion">Mental health</span></a></li></ul>
+
+<ul><li><a rel="mw:WikiLink" href="../Wikipedia%3ABooks/Skin_diseases" title="Wikipedia:Books/Skin diseases"><span style="font-size:20px;color:#0645AD;" typeof="mw:Transclusion">Skin diseases</span></a></li></ul>
+
+<ul><li><a rel="mw:WikiLink" href="../Wikipedia%3ABooks/Women's_health" title="Wikipedia:Books/Women's health" class="mw-redirect"><span style="font-size:20px;color:#0645AD;" typeof="mw:Transclusion">Women's health</span></a></li></ul>
+</div>
+<p id="mwDQ"><span style="font-size:12px;" typeof="mw:Transclusion" id="mwDg">Like Wikipedia all content here is open access, meaning that it is free to download, reuse, share, and build upon. If you like this app and are interested in helping to make it better, please <a rel="mw:ExtLink nofollow" href="https://mdwiki.org/wiki/Main_Page" class="external text">join us</a>. Keep in mind that this is volunteer-generated content. While we try our best to make it as accurate as possible, it is not perfect. Thus we request that you use common sense.</span></p></section></div><div id="catlinks" class="catlinks catlinks-allhidden" data-mw-interface=""><div id="mw-hidden-catlinks" class="mw-hidden-catlinks mw-hidden-cats-hidden">Hidden category: <ul><li>Pages using div col with small parameter</li></ul></div></div><!--htdig_noindex--><div><div class="zim-footer">
+    This page is issued from <a class="external text" title="Last edited on 2024-01-14" href="https://en.wikipedia.org/wiki/?title=Wikipedia%3AWikiProject_Medicine%2FOpen_Textbook_of_Medicine2&amp;oldid=1195653911">Wikipedia</a>. The text is available under <a class="external text" href="https://creativecommons.org/licenses/by-sa/4.0/deed.en">Creative Commons Attribution-Share Alike 4.0</a> unless otherwise noted. Additional terms may apply for the media files.
+</div>
+</div><!--/htdig_noindex--></div>
+            </div>
+          </main>
+        </div>
+      </div>
+    </div>
+  
+
+</body></html>

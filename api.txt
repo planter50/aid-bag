@@ -1,0 +1,365 @@
+Compiled from "Book.java"
+public class org.kiwix.libkiwix.Book {
+  public org.kiwix.libkiwix.Book();
+  public org.kiwix.libkiwix.Book(long);
+  public native void update(org.kiwix.libkiwix.Book);
+  public native void update(org.kiwix.libzim.Archive);
+  protected void finalize();
+  public native java.lang.String getId();
+  public native java.lang.String getPath();
+  public native java.lang.String getHumanReadableIdFromPath();
+  public native boolean isPathValid();
+  public native java.lang.String getTitle();
+  public native java.lang.String getDescription();
+  public native java.lang.String getLanguage();
+  public native java.lang.String getCommaSeparatedLanguages();
+  public native java.lang.String[] getLanguages();
+  public native java.lang.String getCreator();
+  public native java.lang.String getPublisher();
+  public native java.lang.String getDate();
+  public native java.lang.String getUrl();
+  public native java.lang.String getName();
+  public native java.lang.String getFlavour();
+  public native java.lang.String getCategory();
+  public native java.lang.String getTags();
+  public native java.lang.String getTagStr(java.lang.String);
+  public native long getArticleCount();
+  public native long getMediaCount();
+  public native long getSize();
+  public native org.kiwix.libkiwix.Illustration[] getIllustrations();
+  public native org.kiwix.libkiwix.Illustration getIllustration(int);
+}
+Compiled from "Bookmark.java"
+public class org.kiwix.libkiwix.Bookmark {
+  public org.kiwix.libkiwix.Bookmark();
+  public native void setBookId(java.lang.String);
+  public native void setBookTitle(java.lang.String);
+  public native void setBookName(java.lang.String);
+  public native void setBookFlavour(java.lang.String);
+  public native void setUrl(java.lang.String);
+  public native void setTitle(java.lang.String);
+  public native void setLanguage(java.lang.String);
+  public native void setDate(java.lang.String);
+  public native java.lang.String getBookId();
+  public native java.lang.String getBookTitle();
+  public native java.lang.String getBookName();
+  public native java.lang.String getBookFlavour();
+  public native java.lang.String getUrl();
+  public native java.lang.String getTitle();
+  public native java.lang.String getLanguage();
+  public native java.lang.String getDate();
+  protected void finalize();
+  public native void dispose();
+}
+Compiled from "BookmarkMigrationResult.java"
+public class org.kiwix.libkiwix.BookmarkMigrationResult {
+  public long nbMigratedBookmarks;
+  public long nbInvalidBookmarks;
+  public org.kiwix.libkiwix.BookmarkMigrationResult();
+}
+Compiled from "Filter.java"
+public class org.kiwix.libkiwix.Filter {
+  public native org.kiwix.libkiwix.Filter local(boolean);
+  public native org.kiwix.libkiwix.Filter remote(boolean);
+  public native org.kiwix.libkiwix.Filter valid(boolean);
+  public native org.kiwix.libkiwix.Filter acceptTags(java.lang.String[]);
+  public native org.kiwix.libkiwix.Filter rejectTags(java.lang.String[]);
+  public native org.kiwix.libkiwix.Filter lang(java.lang.String);
+  public native org.kiwix.libkiwix.Filter publisher(java.lang.String);
+  public native org.kiwix.libkiwix.Filter creator(java.lang.String);
+  public native org.kiwix.libkiwix.Filter maxSize(long);
+  public native org.kiwix.libkiwix.Filter query(java.lang.String);
+  public org.kiwix.libkiwix.Filter();
+  protected void finalize();
+}
+Compiled from "Illustration.java"
+public class org.kiwix.libkiwix.Illustration {
+  public org.kiwix.libkiwix.Illustration();
+  public native int width();
+  public native int height();
+  public native java.lang.String mimeType();
+  public native java.lang.String url();
+  public native byte[] getData();
+  protected void finalize();
+}
+Compiled from "JNIICU.java"
+public class org.kiwix.libkiwix.JNIICU {
+  public org.kiwix.libkiwix.JNIICU();
+  public static native void setDataDirectory(java.lang.String);
+}
+Compiled from "JNIKiwix.java"
+public class org.kiwix.libkiwix.JNIKiwix {
+  public org.kiwix.libkiwix.JNIKiwix(android.content.Context);
+  public void setDataDirectory(java.lang.String);
+}
+Compiled from "JNIKiwixException.java"
+public class org.kiwix.libkiwix.JNIKiwixException extends java.lang.Exception {
+  public org.kiwix.libkiwix.JNIKiwixException(java.lang.String);
+}
+Compiled from "Library.java"
+public class org.kiwix.libkiwix.Library {
+  public org.kiwix.libkiwix.Library();
+  public native boolean addBook(org.kiwix.libkiwix.Book) throws org.kiwix.libkiwix.JNIKiwixException;
+  public native org.kiwix.libkiwix.Book getBookById(java.lang.String);
+  public native org.kiwix.libzim.Archive getArchiveById(java.lang.String);
+  public native boolean removeBookById(java.lang.String);
+  public native boolean writeToFile(java.lang.String);
+  public native boolean writeBookmarksToFile(java.lang.String);
+  public native int getBookCount(boolean, boolean);
+  public native java.lang.String[] getBooksIds();
+  public native java.lang.String[] filter(org.kiwix.libkiwix.Filter);
+  public native java.lang.String[] getBooksLanguages();
+  public native java.lang.String[] getBooksCategories();
+  public native java.lang.String[] getBooksCreators();
+  public native java.lang.String[] getBooksPublishers();
+  public native void addBookmark(org.kiwix.libkiwix.Bookmark);
+  public native boolean removeBookmark(java.lang.String, java.lang.String);
+  public native org.kiwix.libkiwix.BookmarkMigrationResult migrateBookmarks(boolean);
+  public native int migrateBookmarks(java.lang.String, boolean);
+  public native int migrateBookmarks(java.lang.String, java.lang.String);
+  public native org.kiwix.libkiwix.Bookmark[] getBookmarks(boolean);
+  public native java.lang.String getBestTargetBookId(org.kiwix.libkiwix.Bookmark, boolean);
+  public java.lang.String getBestTargetBookId(java.lang.String);
+  public java.lang.String getBestTargetBookId(java.lang.String, java.lang.String);
+  public native java.lang.String getBestTargetBookId(java.lang.String, java.lang.String, java.lang.String);
+  protected void finalize();
+}
+Compiled from "Manager.java"
+public class org.kiwix.libkiwix.Manager {
+  public native boolean readFile(java.lang.String);
+  public native boolean readXml(java.lang.String, java.lang.String);
+  public native boolean readOpds(java.lang.String, java.lang.String);
+  public native boolean readBookmarkFile(java.lang.String);
+  public native java.lang.String addBookFromPath(java.lang.String, java.lang.String, java.lang.String, boolean);
+  public native void addBooksFromDirectory(java.lang.String, boolean);
+  public org.kiwix.libkiwix.Manager(org.kiwix.libkiwix.Library);
+  protected void finalize();
+}
+Compiled from "Server.java"
+public class org.kiwix.libkiwix.Server {
+  public native void setRoot(java.lang.String);
+  public native void setAddress(java.lang.String);
+  public native java.lang.String[] getServerAccessUrls();
+  public native void setPort(int);
+  public native void setNbThreads(int);
+  public native void setTaskbar(boolean, boolean);
+  public native void setBlockExternalLinks(boolean);
+  public native boolean start();
+  public native void stop();
+  public org.kiwix.libkiwix.Server(org.kiwix.libkiwix.Library);
+  protected void finalize();
+}
+Compiled from "SpellingsDB.java"
+public class org.kiwix.libkiwix.SpellingsDB {
+  public org.kiwix.libkiwix.SpellingsDB(org.kiwix.libzim.Archive, java.lang.String);
+  public native java.lang.String[] getSpellingCorrections(java.lang.String, int);
+  protected void finalize();
+  public native void dispose();
+}
+Compiled from "Archive.java"
+public class org.kiwix.libzim.Archive {
+  public org.kiwix.libzim.Archive(java.lang.String) throws org.kiwix.libzim.ZimFileFormatException;
+  public org.kiwix.libzim.Archive(java.lang.String, org.kiwix.libzim.OpenConfig) throws org.kiwix.libzim.ZimFileFormatException;
+  public org.kiwix.libzim.Archive(java.io.FileDescriptor) throws org.kiwix.libzim.ZimFileFormatException;
+  public org.kiwix.libzim.Archive(java.io.FileDescriptor, org.kiwix.libzim.OpenConfig) throws org.kiwix.libzim.ZimFileFormatException;
+  public org.kiwix.libzim.Archive(java.io.FileDescriptor, long, long) throws org.kiwix.libzim.ZimFileFormatException;
+  public org.kiwix.libzim.Archive(java.io.FileDescriptor, long, long, org.kiwix.libzim.OpenConfig) throws org.kiwix.libzim.ZimFileFormatException;
+  public org.kiwix.libzim.Archive(org.kiwix.libzim.FdInput) throws org.kiwix.libzim.ZimFileFormatException;
+  public org.kiwix.libzim.Archive(org.kiwix.libzim.FdInput, org.kiwix.libzim.OpenConfig) throws org.kiwix.libzim.ZimFileFormatException;
+  public org.kiwix.libzim.Archive(org.kiwix.libzim.FdInput[]) throws org.kiwix.libzim.ZimFileFormatException;
+  public org.kiwix.libzim.Archive(org.kiwix.libzim.FdInput[], org.kiwix.libzim.OpenConfig) throws org.kiwix.libzim.ZimFileFormatException;
+  public native java.lang.String getFilename();
+  public native long getFilesize();
+  public native int getAllEntryCount();
+  public native int getEntryCount();
+  public native int getArticleCount();
+  public native int getMediaCount();
+  public native java.lang.String getUuid();
+  public native java.lang.String getMetadata(java.lang.String) throws org.kiwix.libzim.EntryNotFoundException;
+  public native org.kiwix.libzim.Item getMetadataItem(java.lang.String) throws org.kiwix.libzim.EntryNotFoundException;
+  public native java.lang.String[] getMetadataKeys();
+  public native org.kiwix.libzim.Item getIllustrationItem(org.kiwix.libzim.IllustrationInfo);
+  public native org.kiwix.libzim.Item getIllustrationItem(int);
+  public native boolean hasIllustration(int);
+  public native long[] getIllustrationSizes();
+  public native java.lang.String getMainLanguage();
+  public native java.lang.String[] getLanguages();
+  public native org.kiwix.libzim.Entry getEntryByPath(java.lang.String) throws org.kiwix.libzim.EntryNotFoundException;
+  public native org.kiwix.libzim.Entry getEntryByPath(int) throws org.kiwix.libzim.EntryNotFoundException;
+  public native boolean hasEntryByPath(java.lang.String);
+  public native org.kiwix.libzim.Entry getEntryByTitle(java.lang.String) throws org.kiwix.libzim.EntryNotFoundException;
+  public native org.kiwix.libzim.Entry getEntryByTitle(int) throws org.kiwix.libzim.EntryNotFoundException;
+  public native boolean hasEntryByTitle(java.lang.String);
+  public native org.kiwix.libzim.Entry getEntryByClusterOrder(int) throws org.kiwix.libzim.EntryNotFoundException;
+  public native org.kiwix.libzim.Entry getMainEntry() throws org.kiwix.libzim.EntryNotFoundException;
+  public native boolean hasMainEntry();
+  public native org.kiwix.libzim.Entry getRandomEntry();
+  public native boolean hasFulltextIndex();
+  public native boolean hasTitleIndex();
+  public native boolean hasChecksum();
+  public native java.lang.String getChecksum();
+  public native boolean check();
+  public native boolean isMultiPart();
+  public native boolean hasNewNamespaceScheme();
+  public native org.kiwix.libzim.EntryIterator iterByPath();
+  public native org.kiwix.libzim.EntryIterator iterByTitle();
+  public native org.kiwix.libzim.EntryIterator iterEfficient();
+  public native org.kiwix.libzim.EntryIterator findByPath(java.lang.String);
+  public native org.kiwix.libzim.EntryIterator findByTitle(java.lang.String);
+  public native long getDirentCacheMaxSize();
+  public native long getDirentCacheCurrentSize();
+  public native void setDirentCacheMaxSize(long);
+  public native long getClusterCacheMaxSize();
+  public native long getClusterCacheCurrentSize();
+  public native void setClusterCacheMaxSize(long);
+  protected void finalize();
+  public native void dispose();
+}
+Compiled from "Blob.java"
+public class org.kiwix.libzim.Blob {
+  public org.kiwix.libzim.Blob();
+  public native byte[] getData();
+  public native long size();
+  protected void finalize();
+  public native void dispose();
+}
+Compiled from "DirectAccessInfo.java"
+public class org.kiwix.libzim.DirectAccessInfo {
+  public java.lang.String filename;
+  public long offset;
+  public org.kiwix.libzim.DirectAccessInfo();
+}
+Compiled from "Entry.java"
+public class org.kiwix.libzim.Entry {
+  public org.kiwix.libzim.Entry();
+  public native boolean isRedirect();
+  public native java.lang.String getTitle();
+  public native java.lang.String getPath();
+  public native org.kiwix.libzim.Item getItem(boolean);
+  public native org.kiwix.libzim.Item getRedirect();
+  public native org.kiwix.libzim.Entry getRedirectEntry();
+  protected void finalize();
+}
+Compiled from "EntryIterator.java"
+public class org.kiwix.libzim.EntryIterator implements java.util.Iterator<org.kiwix.libzim.Entry> {
+  public native boolean hasNext();
+  public native org.kiwix.libzim.Entry next();
+  protected void finalize();
+  public native void dispose();
+  public java.lang.Object next();
+}
+Compiled from "EntryNotFoundException.java"
+public class org.kiwix.libzim.EntryNotFoundException extends java.lang.Exception {
+  public org.kiwix.libzim.EntryNotFoundException(java.lang.String);
+}
+Compiled from "FdInput.java"
+public class org.kiwix.libzim.FdInput {
+  public java.io.FileDescriptor fd;
+  public long offset;
+  public long size;
+  public org.kiwix.libzim.FdInput(java.io.FileDescriptor, long, long);
+}
+Compiled from "IllustrationInfo.java"
+public class org.kiwix.libzim.IllustrationInfo {
+  public int width;
+  public int height;
+  public float scale;
+  public org.kiwix.libzim.IllustrationInfo();
+}
+Compiled from "Item.java"
+public class org.kiwix.libzim.Item {
+  public org.kiwix.libzim.Item();
+  public native java.lang.String getTitle();
+  public native java.lang.String getPath();
+  public native java.lang.String getMimetype();
+  public native org.kiwix.libzim.Blob getData();
+  public native long getSize();
+  public native org.kiwix.libzim.DirectAccessInfo getDirectAccessInformation();
+  protected void finalize();
+}
+Compiled from "OpenConfig.java"
+public class org.kiwix.libzim.OpenConfig {
+  public boolean preloadXapianDb;
+  public int preloadDirentRanges;
+  public org.kiwix.libzim.OpenConfig(boolean, int);
+}
+Compiled from "Query.java"
+public class org.kiwix.libzim.Query {
+  public org.kiwix.libzim.Query(java.lang.String);
+  public native org.kiwix.libzim.Query setQuery(java.lang.String);
+  public native org.kiwix.libzim.Query setGeorange(float, float, float);
+  protected void finalize();
+  public native void dispose();
+}
+Compiled from "Search.java"
+public class org.kiwix.libzim.Search {
+  public org.kiwix.libzim.Search();
+  public native org.kiwix.libzim.SearchIterator getResults(int, int);
+  public native long getEstimatedMatches();
+  protected void finalize();
+  public native void dispose();
+}
+Compiled from "SearchIterator.java"
+public class org.kiwix.libzim.SearchIterator implements java.util.Iterator<org.kiwix.libzim.Entry> {
+  public org.kiwix.libzim.SearchIterator();
+  public native java.lang.String getPath();
+  public native java.lang.String getTitle();
+  public native int getScore();
+  public native java.lang.String getSnippet();
+  public native int getWordCount();
+  public native int getFileIndex();
+  public native java.lang.String getZimId();
+  public native boolean hasNext();
+  public native org.kiwix.libzim.Entry next();
+  protected void finalize();
+  public native void dispose();
+  public java.lang.Object next();
+}
+Compiled from "Searcher.java"
+public class org.kiwix.libzim.Searcher {
+  public org.kiwix.libzim.Searcher(org.kiwix.libzim.Archive) throws java.lang.Exception;
+  public org.kiwix.libzim.Searcher(org.kiwix.libzim.Archive[]) throws java.lang.Exception;
+  public native org.kiwix.libzim.Searcher addArchive(org.kiwix.libzim.Archive);
+  public native org.kiwix.libzim.Search search(org.kiwix.libzim.Query);
+  public native void setVerbose(boolean);
+  protected void finalize();
+  public native void dispose();
+}
+Compiled from "SuggestionItem.java"
+public class org.kiwix.libzim.SuggestionItem {
+  public org.kiwix.libzim.SuggestionItem();
+  public native java.lang.String getTitle();
+  public native java.lang.String getPath();
+  public native java.lang.String getSnippet();
+  public native boolean hasSnippet();
+  protected void finalize();
+}
+Compiled from "SuggestionIterator.java"
+public class org.kiwix.libzim.SuggestionIterator implements java.util.Iterator<org.kiwix.libzim.SuggestionItem> {
+  public org.kiwix.libzim.SuggestionIterator();
+  public native boolean hasNext();
+  public native org.kiwix.libzim.SuggestionItem next();
+  protected void finalize();
+  public native void dispose();
+  public java.lang.Object next();
+}
+Compiled from "SuggestionSearch.java"
+public class org.kiwix.libzim.SuggestionSearch {
+  public org.kiwix.libzim.SuggestionSearch();
+  public native org.kiwix.libzim.SuggestionIterator getResults(int, int);
+  public native long getEstimatedMatches();
+  protected void finalize();
+  public native void dispose();
+}
+Compiled from "SuggestionSearcher.java"
+public class org.kiwix.libzim.SuggestionSearcher {
+  public org.kiwix.libzim.SuggestionSearcher(org.kiwix.libzim.Archive) throws java.lang.Exception;
+  public native org.kiwix.libzim.SuggestionSearch suggest(java.lang.String);
+  public native void setVerbose(boolean);
+  protected void finalize();
+  public native void dispose();
+}
+Compiled from "ZimFileFormatException.java"
+public class org.kiwix.libzim.ZimFileFormatException extends java.lang.Exception {
+  public org.kiwix.libzim.ZimFileFormatException(java.lang.String);
+}
