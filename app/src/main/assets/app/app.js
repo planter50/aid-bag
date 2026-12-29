@@ -83,7 +83,7 @@ function search(q0, full) {
   const run = async q => {
     q = q.trim(); if (!q) return; const k = ++n; clearTimeout(timer); inp.value = q; clear.hidden = false; inp.blur(); S.words = [q, ...S.words.filter(w => w.toLowerCase() !== q.toLowerCase())].slice(0, 12); keep(); set('#/search?q=' + encodeURIComponent(q) + '&all=1');
     const slow = setTimeout(() => { if (k === n) out.replaceChildren(h('p.wait', { role: 'status' }, 'Searching...')); }, 250); const r = await get('search', { q }); clearTimeout(slow); if (k !== n || me !== turn) return;
-    out.replaceChildren(...[r.guess && h('p.label', null, `Nothing is called "${q}". Showing results for "${r.guess}".`), r.names.length && !r.guess && h('p.label', null, 'By name'), ...r.names.map(a => row(a)), r.text.length && h('p.label', null, 'Found in the text'), ...r.text.map(a => row(a)), !r.names.length && !r.text.length && none(`No article has "${q}"`, 'Try fewer or simpler words.')].filter(Boolean));
+    out.replaceChildren(...[r.guess && h('p.label', null, `Nothing is called "${q}". Showing results for "${r.guess}".`), r.names.length && !r.guess && h('p.label', null, 'By name'), ...r.names.map(a => row(a)), r.text.length && h('p.label', null, 'Found in the text'), ...r.text.map(a => row(a)), r.slow && none('The full text took too long to search', 'Showing articles by name only. Search again to retry.'), !r.slow && !r.names.length && !r.text.length && none(`No article has "${q}"`, 'Try fewer or simpler words.')].filter(Boolean));
     $('.scroll').scrollTop = 0; restore();
   };
   inp.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(typed, 70); }); inp.addEventListener('keydown', e => { if (e.key === 'Enter') run(inp.value); });
@@ -118,7 +118,8 @@ function dress(f) {
 }
 /** Anything that is still wider than the screen gets its own sideways scroll. */
 function fit(f) { const d = f.doc, m = d.documentElement.clientWidth; if (d.documentElement.scrollWidth <= m + 1) return; $$('.mw-parser-output > *, .mw-parser-output > section > *, .mw-parser-output section section > *', d).forEach(x => { if (x.tagName !== 'SECTION' && (x.scrollWidth > x.clientWidth + 1 || x.getBoundingClientRect().right > m + 1)) x.classList.add('aid-scroll'); });
-  $$('table', d).forEach(t => { if (t.getBoundingClientRect().right <= m + 1 || t.closest('.aid-wide') || t.parentElement.closest('table')) return; const b = d.createElement('div'); b.className = 'aid-wide'; t.replaceWith(b); b.append(t); }); }
+  $$('table', d).forEach(t => { if (t.getBoundingClientRect().right <= m + 1 || t.closest('.aid-wide') || t.parentElement.closest('table')) return; const b = d.createElement('div'); b.className = 'aid-wide'; t.replaceWith(b); b.append(t); });
+  if (d.documentElement.scrollWidth > m + 1) $('.mw-parser-output', d).classList.add('aid-scroll'); }
 const heads = d => $$('#mw-content-text h2, #mw-content-text h3', d).filter(x => !x.closest('details, table') && x.textContent.trim());
 function jump(id) { const e = A.doc.getElementById(id) || A.doc.getElementsByName(id)[0]; if (!e) return; let p = e; while ((p = p.parentElement)) if (p.tagName === 'DETAILS') p.open = true; e.scrollIntoView(); }
 function toggleSave(f, b) { if (!f.title) return; if (isSaved(f.path)) S.saved = S.saved.filter(x => x.path !== f.path); else S.saved.unshift({ path: f.path, title: f.title, about: f.about }); keep(); P.tick(); f.paint(); }

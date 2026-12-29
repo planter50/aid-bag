@@ -8,5 +8,6 @@ interface Wiki {
     final class Found { final String path, title, snippet; Found(String path, String title, String snippet) { this.path = path; this.title = title; this.snippet = snippet; } }
     /** Follows redirects. Returns null when there is nothing at this path. */
     Page get(String path);
-    List<Found> search(String words, int limit);
+    /** Returns null when the search took too long. */
+    List<Found> search(String words, int limit) throws Exception;
 }
