@@ -1,0 +1,9 @@
+node_modules/
+build/
+.gradle/
+local.properties
+*.zim
+app/src/main/assets/index.bin
+*.apk
+*.class
+__pycache__/

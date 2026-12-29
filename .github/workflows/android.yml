@@ -1,0 +1,84 @@
+name: Build Aid Bag
+on:
+  push:
+    branches: [main]
+    paths: ['app/**', 'tools/**', 'tests/**', '*.gradle', '.github/workflows/android.yml']
+  workflow_dispatch:
+concurrency: { group: build, cancel-in-progress: true }
+permissions: { contents: read }
+env:
+  ZIM: wikipedia_en_medicine_maxi_2026-10.zim
+  ZIM_SHA: 9a1570f2f346aa18694ee520e0483f19b7447f69e0970e2f727c53ccf0dcc7d6
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with: { distribution: temurin, java-version: 21 }
+      - uses: actions/cache@v4
+        id: wiki
+        with: { path: wiki.zim, key: '${{ env.ZIM_SHA }}' }
+      - name: Get the Wikipedia file from Kiwix
+        if: steps.wiki.outputs.cache-hit != 'true'
+        run: curl -fsSL --retry 5 -o wiki.zim https://download.kiwix.org/zim/wikipedia/$ZIM
+      - run: echo "$ZIM_SHA  wiki.zim" | sha256sum -c
+      - name: Make the title index
+        run: pip install -q libzim==4.1.0 && python3 tools/build_index.py wiki.zim app/src/main/assets/index.bin && ls -l app/src/main/assets/index.bin
+      - name: Build
+        run: |
+          ./gradlew :app:assembleDebug --no-daemon -q -PbuildNumber=${{ github.run_number }} -Pabi=x86_64 && cp app/build/outputs/apk/debug/app-debug.apk emu-base.apk
+          ./gradlew :app:assembleDebug --no-daemon -q -PbuildNumber=${{ github.run_number }} && cp app/build/outputs/apk/debug/app-debug.apk phone-base.apk; ls -l *.apk
+      - name: Pack
+        run: |
+          tools/pack.sh emu-base.apk wiki.zim emu.apk; tools/pack.sh phone-base.apk wiki.zim aid-bag-test.apk
+          BT=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1); $BT/aapt2 dump badging aid-bag-test.apk | grep -E "^package|dkVersion|uses-permission|application-label:|native-code"; unzip -lv aid-bag-test.apk | grep -E "wiki.zim|index.bin|\.so"; sha256sum aid-bag-test.apk
+      - uses: actions/upload-artifact@v5
+        with: { name: emu, path: emu.apk, compression-level: 0, retention-days: 1 }
+      - uses: actions/upload-artifact@v5
+        with: { name: phone, path: aid-bag-test.apk, compression-level: 0, retention-days: 3 }
+  device:
+    needs: build
+    runs-on: ubuntu-latest
+    strategy: { fail-fast: false, matrix: { api: [30, 34, 36] } }
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 24 }
+      - uses: actions/download-artifact@v5
+        with: { name: emu }
+      - name: Allow hardware acceleration
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: ${{ matrix.api }}
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          disk-size: 12000M
+          ram-size: 4096M
+          disable-animations: true
+          script: node tests/device.mjs shots emu.apk
+      - name: Small screenshots in the log
+        if: always() && matrix.api != 34
+        run: |
+          pip install -q pillow
+          cd shots && python3 -c "
+          import glob,base64,io
+          from PIL import Image
+          for f in sorted(glob.glob('*.png')):
+              im=Image.open(f).convert('RGB'); im.thumbnail((360,800)); b=io.BytesIO(); im.save(b,'JPEG',quality=60); print('SHOT',f,base64.b64encode(b.getvalue()).decode())"
+  release:
+    needs: [build, device]
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions: { contents: write }
+    steps:
+      - uses: actions/download-artifact@v5
+        with: { name: phone }
+      - env: { GH_TOKEN: '${{ github.token }}', GH_REPO: '${{ github.repository }}' }
+        run: |
+          gh release view android-test >/dev/null 2>&1 || gh release create android-test --target main --prerelease --title "Aid Bag for Android (test)" --notes "An offline medical encyclopedia. The download is about 1.9 GB, so use Wi-Fi, and have about 4 GB free to install it. Open this page on an Android phone, tap aid-bag-test.apk and install it."
+          gh release upload android-test aid-bag-test.apk --clobber

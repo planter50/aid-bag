@@ -1,0 +1,24 @@
+{"topics": [
+  {"id": "emergency", "name": "Emergency care", "from": ["Medicine/Emergency medicine and EMS task force", "First aid"]},
+  {"id": "heart", "name": "Heart and vessels", "from": ["Medicine/Cardiology task force"]},
+  {"id": "lungs", "name": "Lungs and breathing", "from": ["Medicine/Pulmonology task force"]},
+  {"id": "brain", "name": "Brain and nerves", "from": ["Medicine/Neurology task force"]},
+  {"id": "germs", "name": "Germs", "from": ["Microbiology", "Viruses", "Medicine/Infectious disease task force"]},
+  {"id": "drugs", "name": "Medications", "from": ["Pharmacology"]},
+  {"id": "poison", "name": "Poisons and overdose", "from": ["Medicine/Toxicology task force"]},
+  {"id": "belly", "name": "Stomach and bowel", "from": ["Medicine/Gastroenterology task force"]},
+  {"id": "skin", "name": "Skin", "from": ["Medicine/Dermatology task force"]},
+  {"id": "blood", "name": "Cancer and blood", "from": ["Medicine/Hematology-oncology task force"]},
+  {"id": "kidney", "name": "Kidneys and urine", "from": ["Medicine/Nephrology task force", "Medicine/Urology task force"]},
+  {"id": "eyes", "name": "Eyes", "from": ["Medicine/Ophthalmology task force"]},
+  {"id": "women", "name": "Pregnancy and birth", "from": ["Medicine/Reproductive medicine task force", "Women's Health", "Women's health"]},
+  {"id": "mind", "name": "Mental health", "from": ["Medicine/Psychiatry task force", "Psychology", "Autism"]},
+  {"id": "body", "name": "Anatomy", "from": ["Anatomy"]},
+  {"id": "works", "name": "How the body works", "from": ["Physiology"]}
+ ],
+ "firstaid": [
+  {"name": "Right now", "items": [["Cardiopulmonary_resuscitation", "CPR"], ["Automated_external_defibrillator", "AED"], ["Choking", "Choking"], ["Emergency_bleeding_control", "Heavy bleeding"], ["Tourniquet", "Tourniquet"], ["Recovery_position", "Recovery position"], ["Shock_(circulatory)", "Shock"], ["Anaphylaxis", "Anaphylaxis"], ["Myocardial_infarction", "Heart attack"], ["Stroke", "Stroke"], ["Seizure", "Seizure"], ["Opioid_overdose", "Opioid overdose"]]},
+  {"name": "Injuries", "items": [["Wound", "Wounds"], ["Burn", "Burns"], ["Bone_fracture", "Broken bone"], ["Splint_(medicine)", "Splints"], ["Sprain", "Sprain"], ["Joint_dislocation", "Dislocation"], ["Concussion", "Concussion"], ["Pneumothorax", "Collapsed lung"], ["Nosebleed", "Nosebleed"], ["Blister", "Blisters"]]},
+  {"name": "Outdoors", "items": [["Heat_stroke", "Heat stroke"], ["Heat_exhaustion", "Heat exhaustion"], ["Hypothermia", "Hypothermia"], ["Frostbite", "Frostbite"], ["Snakebite", "Snake bite"], ["Tick-borne_disease", "Ticks"], ["Bee_sting", "Bee sting"], ["Altitude_sickness", "Altitude"], ["Drowning", "Drowning"], ["Dehydration", "Dehydration"], ["Carbon_monoxide_poisoning", "Carbon monoxide"]]},
+  {"name": "Feeling sick", "items": [["Fever", "Fever"], ["Diarrhea", "Diarrhea"], ["Chest_pain", "Chest pain"], ["Abdominal_pain", "Belly pain"], ["Headache", "Headache"], ["Asthma", "Asthma"], ["Hypoglycemia", "Low blood sugar"], ["Toothache", "Toothache"], ["Vital_signs", "Vital signs"], ["Oral_rehydration_therapy", "Rehydration"]]}
+ ]}

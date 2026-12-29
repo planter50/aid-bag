@@ -1,0 +1,26 @@
+plugins { id 'com.android.application' }
+
+android {
+    namespace = 'io.github.planter50.aidbag'
+    compileSdk = 37
+    defaultConfig {
+        applicationId 'io.github.planter50.aidbag'
+        minSdk = 26
+        targetSdk = 37
+        versionCode ((findProperty('buildNumber') ?: '1') as int)
+        versionName "1.0.${findProperty('buildNumber') ?: '0'}"
+        // Phones get the two ARM versions. The emulator in the tests needs x86_64.
+        ndk { abiFilters(*((findProperty('abi') ?: 'arm64-v8a,armeabi-v7a').split(','))) }
+    }
+    signingConfigs {
+        // A public key for test builds only, so a new test build installs over the last one.
+        // A store release must use its own private key, kept out of this repository.
+        debug { storeFile file('test.keystore'); storePassword 'android'; keyAlias 'androiddebugkey'; keyPassword 'android' }
+    }
+    buildTypes { debug { applicationIdSuffix '.test'; versionNameSuffix '-test'; signingConfig signingConfigs.debug } }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+    // Only the reader is needed, not Kiwix's web server and library manager
+    packaging { jniLibs { useLegacyPackaging = true; excludes += ['**/libkiwix.so', '**/libkiwix_wrapper.so'] } }
+}
+
+dependencies { implementation('org.kiwix:libkiwix:2.7.0') { transitive = false } }
