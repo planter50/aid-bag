@@ -30,7 +30,7 @@ final class Zim implements Wiki {
         List<Found> out = new ArrayList<>(); Query q = new Query(words); Search s = searcher.search(q); SearchIterator r = s.getResults(0, limit);
         while (r.hasNext()) {
             // The snippet belongs to the current result, so read it before moving on
-            String path = r.getPath(), title = r.getTitle(), text = out.size() < 60 ? r.getSnippet() : ""; out.add(new Found(path, title, text)); r.next();
+            String path = r.getPath(), title = r.getTitle(), text = out.size() < 40 ? r.getSnippet() : ""; out.add(new Found(path, title, text)); r.next();
         }
         r.dispose(); s.dispose(); q.dispose(); return out;
     }
