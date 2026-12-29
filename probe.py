@@ -7,9 +7,9 @@ print('entries',a.all_entry_count,'articles',a.article_count,'media',a.media_cou
 for k in a.metadata_keys:
     if 'Illustr' not in k: print(k,a.get_metadata(k)[:300])
 def se(q):
-    s=Searcher(a).search(Query().set_query(q)); return s.getEstimatedMatches(),[a.get_entry_by_path(p).title for p in s.getResults(0,12)]
+    s=Searcher(a).search(Query().set_query(q)); return s.get_estimated_matches(),[a.get_entry_by_path(p).title for p in s.get_results(0,12)]
 def su(q):
-    s=SuggestionSearcher(a).suggest(q); return s.getEstimatedMatches(),[a.get_entry_by_path(p).title for p in s.getResults(0,12)]
+    s=SuggestionSearcher(a).suggest(q); return s.get_estimated_matches(),[a.get_entry_by_path(p).title for p in s.get_results(0,12)]
 for q in ['heart attack','tension pneumothorax','ibuprofen dose','snake bite treatment','low blood sugar','tourniquet','diarrhea','rash after hiking']: print(q,se(q),su(q))
 c=collections.Counter(); sz=collections.Counter(); heads=[]; arts=[]; red=0
 for i in range(a.all_entry_count):
