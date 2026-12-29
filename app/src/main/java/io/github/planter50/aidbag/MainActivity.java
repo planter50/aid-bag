@@ -70,7 +70,7 @@ public final class MainActivity extends Activity {
     @Override protected void onSaveInstanceState(Bundle b) { super.onSaveInstanceState(b); web.saveState(b); }
     @Override protected void onDestroy() { root.removeAllViews(); web.destroy(); super.onDestroy(); }
     @SuppressWarnings("deprecation") @Override public void onBackPressed() { back(); }
-    @Override public void onConfigurationChanged(Configuration c) { super.onConfigurationChanged(c); web.evaluateJavascript("window.dispatchEvent(new Event('themechange'))", null); }
+    @Override public void onConfigurationChanged(Configuration c) { super.onConfigurationChanged(c); web.getSettings().setTextZoom(Math.round(100 * c.fontScale)); web.evaluateJavascript("window.dispatchEvent(new Event('themechange'))", null); }
 
     /** The page closes its own sheets first, and then goes back by itself. WebView's own history can skip screens. */
     private void back() { web.evaluateJavascript("window.goBack?window.goBack():false", r -> { if (!"true".equals(r)) moveTaskToBack(true); }); }
