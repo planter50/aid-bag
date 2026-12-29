@@ -13,7 +13,7 @@ def su(q):
 for q in ['heart attack','tension pneumothorax','ibuprofen dose','snake bite treatment','low blood sugar','tourniquet','diarrhea','rash after hiking']: print(q,se(q),su(q))
 c=collections.Counter(); sz=collections.Counter(); heads=[]; arts=[]; red=0
 for i in range(a.all_entry_count):
-    e=a._get_entry_by_id(i)
+    e=a.get_entry_by_id(i)
     if e.is_redirect: red+=1; continue
     it=e.get_item(); m=it.mimetype.split(';')[0]; c[m]+=1; sz[m]+=it.size
     if m=='text/html': arts.append((it.path,e.title,it.size))
