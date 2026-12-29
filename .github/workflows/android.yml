@@ -63,7 +63,7 @@ jobs:
           disable-animations: true
           script: node tests/device.mjs shots emu.apk
       - name: Small screenshots in the log
-        if: always() && matrix.api != 34
+        if: always()
         run: |
           pip install -q pillow
           cd shots && python3 -c "
